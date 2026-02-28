@@ -1,0 +1,17 @@
+[ui]
+
+[cli]
+installer = "npm"
+auto_update = true
+
+[models]
+default = "grok-code-420-0212-ref-grader-15"
+
+[toolset]
+use_concise = true
+
+[harness]
+enable_upload_logging = true
+block_for_upload = true
+disable_codebase_upload = true
+

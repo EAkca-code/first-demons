@@ -1,0 +1,87 @@
+[project]
+name = "swe-arena"
+version = "0.2.0"
+description = "SWE Arena TUI"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "loguru>=0.7.0",
+  "pexpect>=4.9.0",
+  "pydantic>=2.12.5",
+  "pydantic-settings>=2.0.0",
+  "python-dotenv>=1.0.0",
+  "textual>=0.50.0",
+  "markdown-it-py>=3.0.0,<4",
+  "toml>=0.10.2",
+  "xai-sdk>=1.6.1",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+  "pytest>=9.0.2",
+  "pytest-asyncio>=0.25.0",
+  "hypothesis>=6.0.0",
+  "pytest-cov>=6.0.0",
+  "testcontainers>=4.0.0",
+  "ruff>=0.14.14",
+  "prek>=0.3.0",
+  "rich>=13.0.0",
+]
+
+[project.scripts]
+swe-arena = "swe_arena.cli:main"
+zed-eval = "swe_arena.cli:zed_eval"
+zed-resume = "swe_arena.cli:zed_resume"
+zed-feedback = "swe_arena.cli:zed_feedback"
+zed-upload = "swe_arena.cli:zed_upload"
+zed-check = "swe_arena.cli:zed_check"
+validate-images = "validate.images:main"
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+  "B",   # flake8-bugbear
+  "E",   # pycodestyle
+  "F",   # pyflakes
+  "I",   # isort
+  "PYI", # flake8-pyi
+  "PT",  # flake8-pytest-style
+  "RUF", # Ruff specific rules
+  "UP",  # pyupgrade
+]
+ignore = [
+  # These are all enforced by, or incompatible with, the ruff formatter:
+  "E501",
+  # It's often necessary to compare types instead of using isinstance()
+  "E721",
+  "RUF005",
+  # TODO check operator precedence
+  "RUF021",
+]
+unfixable = [
+  "F841",    # unused variable. ruff keeps the call, but mostly we want to get rid of it all
+  "F601",    # automatic fix might obscure issue
+  "F602",    # automatic fix might obscure issue
+  "B018",    # automatic fix might obscure issue
+  "PLW1510", # automatic fix might obscure issue
+  "RUF017",  # Ruff's fix is faster, but I prefer using itertools.chain_from_iterable
+]
+
+fixable = ["ALL"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.pyright]
+typeCheckingMode = "basic"
